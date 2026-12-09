@@ -1,9 +1,9 @@
 # Release template. Generate the installable Cask with packaging/release.py.
 cask "cito" do
-  version "0.29.0"
-  sha256 "097ba36f8e4a4ffbda00c16205a075519c92959e20379531ca2e9d20ec86766f"
+  version "0.30.0"
+  sha256 "bfbe297ce9ab6507d3fe604ab6de9bb69e3c77c8bbdb6d44a1d20516305406b1"
 
-  url "https://github.com/Tefx/cito/releases/download/v#{version}/Cito-macos-arm64.zip"
+  url "https://github.com/Tefx/cito/releases/download/v#{version}/Cito-macos-arm64.dmg"
   name "Cito"
   desc "Cross-harness agent and human signaling network"
   homepage "https://tefx.github.io/cito/"
