@@ -1,7 +1,7 @@
 # Release template. Generate the installable Cask with packaging/release.py.
 cask "cito" do
-  version "0.36.1"
-  sha256 "901083f8b9b93d3fa5c29e7f37b0dae6862d7e06632a4ac0c9015e9253ce3236"
+  version "0.37.0"
+  sha256 "4930232835000193df46799d9b7412e0f49aedff4c29381ad32ca5e252d1999e"
 
   url "https://github.com/Tefx/cito/releases/download/v#{version}/Cito-macos-arm64.dmg"
   name "Cito"
