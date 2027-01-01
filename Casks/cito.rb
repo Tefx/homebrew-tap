@@ -1,7 +1,7 @@
 # Release template. Generate the installable Cask with packaging/release.py.
 cask "cito" do
-  version "0.39.0"
-  sha256 "9b45eac9f70b037fff04b3ea1477be851b7776afb68d36639b378df1a0f785e4"
+  version "0.40.0"
+  sha256 "c4f4604985028447c39b6f66ccd46de05bf6673fdef0d5d619cdb10452beaac2"
 
   url "https://github.com/Tefx/cito/releases/download/v#{version}/Cito-macos-arm64.dmg"
   name "Cito"
@@ -16,12 +16,19 @@ cask "cito" do
   binary "#{appdir}/Cito.app/Contents/MacOS/Cito", target: "cito"
   binary "#{appdir}/Cito.app/Contents/MacOS/Cito", target: "cito-mcp"
 
-  uninstall launchctl: "com.tefx.cito.daemon",
+  launch_agent = "com.tefx.cito.daemon"
+  launch_agents_dir = "#{Dir.home}/Library/LaunchAgents"
+  profile_labels = Dir.glob("#{launch_agent}.*.plist", base: launch_agents_dir)
+                      .grep(/\A#{Regexp.escape(launch_agent)}\.[0-9a-f]{64}\.plist\z/)
+                      .map { |file| File.basename(file, ".plist") }
+  launch_agents = [launch_agent, *profile_labels]
+
+  uninstall launchctl: launch_agents,
             quit:      [
               "one.tefx.cito",
               "one.tefx.cito.ui",
             ],
-            delete:    "~/Library/LaunchAgents/com.tefx.cito.daemon.plist"
+            delete:    launch_agents.map { |label| "~/Library/LaunchAgents/#{label}.plist" }
 
   zap trash: "~/.cito"
 end
